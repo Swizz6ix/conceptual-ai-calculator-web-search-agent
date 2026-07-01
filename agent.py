@@ -18,9 +18,9 @@ def agent(query: str) -> str:
 
     if selected_tool == "calculator":
         # Extract the mathematical expression from the query
-        expression = query.split("calculate")[-1].strip()
+        expression = query.split(maxsplit=2)[-1].strip()
         result = calculator(expression)
-        return f"Result of calculation: {result}"
+        return f"Result of the calculation: {result}"
 
     elif selected_tool == "web_search":
         # Perform a web search with the given query
